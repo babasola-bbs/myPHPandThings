@@ -1,0 +1,63 @@
+theArr = [1, 2, 3, 4]       theProductExceptSelfArr = [24, 12, 8, 6]
+
+//PYTHON
+def productExceptSelf(theArr):                      ----> we make a variable hold the product of all preceeding numbers
+    outputArr = [1] * len(theArr)                   ----> we do that going forward with the first loop
+    left = 1                                        ----> and do same going backward with the second loop
+                                                    ----> both loops exclude you yourself cos of the variable
+    for i in range(len(theArr)):
+        outputArr[i] *= left    ----------------------> the first number is just multiplied by 1, so no changes
+        left *= theArr[i]       ----------------------> left keeps holding the multiplication of all previous numbers
+
+    right = 1
+    for i in range(len(theArr) - 1, -1, -1):
+        outputArr[i] *= right   ----------------------> the last number is satisfied, already contain product of everyone else
+        right *= theArr[i]      ----------------------> right also holds the multiplication of all previous numbers
+
+    return outputArr
+
+
+
+//JAVASCRIPT
+var productExceptSelf = function(theArr){
+    const outputArr = Array(theArr.length).fill(1);
+
+    let left = 1;
+    for(let i = 0; i < theArr.length; i++){
+        outputArr[i] *= left;
+        left *= theArr[i];
+    }
+
+    let right = 1;
+    for(let i = theArr.length; i >= 0; i--){
+        outputArr[i] *= right;
+        right *= theArr[i];
+    }
+
+    return outputArr;
+};
+
+
+
+//JAVA
+public int[] productExceptSelf(int[] theArr){
+    int[] outputArr = new int[theArr.lenght];
+
+    for(int i = 0; i < theArr.length; i++){
+        outputArr[i] = 1;
+    }
+
+    int left = 1;
+    for(int i = 0; i < theArr.length; i++){
+        outputArr[i] *= left;
+        left *= theArr[i];
+    }
+
+    int right = 1;
+    for(int i = theArr.length - 1; i >= 0; i--){
+        outputArr[i] *= right;
+        right *= theArr[i];
+    }
+
+    return outputArr;
+}

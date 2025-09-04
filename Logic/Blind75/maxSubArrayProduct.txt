@@ -1,0 +1,52 @@
+theArr = [2, 3, -2, 4]      maxSubArrayProduct = 6      i.e [2, 3]
+
+//PYTHON
+def maxSubArrayProduct(theArr: List[int]) -> int:
+    res = max(theArr)       -----------------> to handle edge cases where the array consists of only negative numbers
+    curr_max = curr_min = 1                    or just a single number
+
+    for i in theArr:                                    temp keeps multiplying the next number to track maximum
+        temp = curr_max * i          -----------------> (curr_min * i) does same to track minimum
+        curr_max = max(temp, curr_min * i, i)---------------> this is major thing we are looking out for:
+        curr_min = min(temp, curr_min * i, i)                 a scenerio where a -ve minimum multiplies a -ve next number
+        res = max(res, curr_max)                              producing the likely maximum - curr_max has to switch from
+                                                              temp to that number (curr_min * i) & curr_min has to switch
+    return res                                                to i
+
+
+
+//JAVASCRIPT
+var maxSubArrayProduct = function(theArr){
+    let res = Math.max(...theArr);
+    let curr_max = 1, curr_min = 1;
+
+    for(let i of theArr){
+        let temp = curr_max * n;
+        curr_max = Math.max(temp, curr_min * i, i);
+        curr_min = Math.min(temp, curr_min * i, i);
+        res = Math.max(res, curr_max);
+    }
+
+    return res;
+};
+
+
+
+//JAVA
+public int maxSubArrayProduct(theArr){
+    int res = Integer.MIN_VALUE;
+    for(int i : theArr){
+        res = Math.max(res, i);
+    }
+
+    int curr_max = 1, curr_min = 1
+
+    for(int n : theArr){
+        int temp = curr_max * i;
+        curr_max = Math.max(temp, Math.max(curr_min * i, i));
+        curr_min = Math.min(temp, Math.min(curr_min * i, i));
+        res = Math.max(res, curr_max);
+    }
+
+    return res;
+}

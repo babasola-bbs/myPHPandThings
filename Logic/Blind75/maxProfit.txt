@@ -1,0 +1,42 @@
+prices = [7, 1, 5, 3, 6, 4]         we buy at a low price so we can sell later in the future for max profit, we start at 
+                                    index 1, as index 0 is the initial price - calculate buy price that yields max profit
+                                    buy-price 1 at index 1 yield maximum profit of 5 when sold at 6 (index 4)
+//PYTHON
+def maxProfit(prices: List[int]) -> int:
+    buyPrice = prices[0]
+    profit = 0;
+
+    for i prices[1:]:
+        if buyPrice > i:
+            buyPrice = i
+        profit = max(profit, i - buyPrice)
+
+    return profit
+
+
+
+//JAVASCRIPT
+var maxProfit = function(prices){
+    let buyPrice = prices[0];
+    let profit = 0;
+
+    for(let i = 1; i < prices.length; i++){
+        if(buyPrice > prices[i]){ buyPrice = prices[i]; }
+        profit = Math.max(profit, prices[i] - buyPrice);
+    }
+    return profit;
+};
+
+
+
+//JAVA
+public int maxProfit(int[] prices){
+    int buyPrice = prices[0];
+    int profit = 0;
+
+    for(int i = 1; i < prices.length; i++){
+        if(buyPrice > prices[i]){ buyPrice = prices[i]; }
+        profit = Math.max(profit, prices[i] - buyPrice);
+    }
+    return profit;
+}

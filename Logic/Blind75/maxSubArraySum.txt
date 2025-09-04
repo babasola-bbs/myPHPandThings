@@ -1,0 +1,42 @@
+theArr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]        theAnswer = 6       because [4, -1, 2, 1] is the largest subArraySum
+
+//PYTHON
+def maxSubArraySum(theArr: List[int]) -> int:
+    res = theArr[0]
+    total = 0
+
+    for i in theArr:
+        if total < 0: 
+            total = 0
+        total += i
+        res = max(res, total)
+
+    return res
+
+
+//JAVASCRIPT
+var maxSubArraySum = function(theArr){
+    let res = theArr[0]
+    let total = 0;
+
+    for(let i of theArr){
+        if(total < 0) total = 0;
+        total += i;
+        res = Math.max(res, total);
+    }
+    return res;
+};
+
+
+//JAVA
+public int maxSubArraySum(int[] theArr){
+    int res = theArr[0];
+    int total = 0;
+
+    for(int i : theArr){
+        if(total < 0) total = 0;
+        total += i;
+        res = Math.max(res, total);
+    }
+    return res;
+}

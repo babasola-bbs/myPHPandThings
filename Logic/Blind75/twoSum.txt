@@ -1,0 +1,33 @@
+//PYTHON
+def twoSum(theArr: List[int], target: int) -> List[int]:
+    pairIndex = {}
+
+    for i, num in enumerate(theArr):
+        if target - num in pairIndex:
+            return [i, pairIndex[target - num]]
+        pairIndex[num] = i
+
+
+//JAVASCRIPT
+var twoSum = function(theArr, target){
+    const pairIndex = {};
+
+    for(let i = 0; i < theArr.length; i++){
+        const num = theArr[i];
+        if(target - num in pairIndex) return [i, pairIndex[target - num]];
+        pairIndex[num] = i;
+    }
+}
+
+
+//JAVA
+public int[] twoSum(int[] theArr, int target){
+    Map<Integer, Integer> pairIndex = new HashMap<>();
+
+    for(int i = 0; i < theArr.length; i++){
+        int num = theArr[i];
+        if(pairIndex.containKey(target - num)) return new int[]{ i, pairIndex.get(target - num) };
+        pairIndex.put(num, i);
+    }
+    return new int[]{};
+}

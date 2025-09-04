@@ -1,0 +1,93 @@
+                BRUTE FORCE
+//PYTHON
+def containsDuplicate(theArr: List[int]) -> bool:
+    length = len(theArr)
+
+    for i in range(length - 1):
+        for j in range(i + 1, length):
+            if theArr[i] == theArr[j]:
+                return True
+    return False
+
+
+//JAVA
+public boolean containsDuplicate(int[] theArr){
+    int length = theArr.length;
+
+    for(int i = 0; i < length - 1; i++){
+        for(int j = i + 1; j < length; j++){
+            if(theArr[i] == theArr[j]) return true; 
+        }
+    }
+    return false;
+}
+
+
+                SORTING
+//PYTHON
+def containsDuplicate(theArr: List[int]) -> bool:
+    theArr.sort()
+    length = len(theArr)
+
+    for i in range(1, length):
+        if theArr[i] == theArr[i - 1]:
+            return True
+    return False
+
+
+//JAVA
+public boolean containsDuplicate(int[] theArr){
+    Arrays.sort(theArr);
+    int length = theArr.length;
+
+    for(int i = 1; i < length; i++){
+        if(theArr[i] == theArr[i - 1]) return true;
+    }
+    return false;
+}
+
+
+                HASHSET
+//PYTHON
+def containsDuplicate(theArr: List[int]) -> bool:
+    seen = set()
+    for num in theArr:
+        if num in seen:
+            return True
+        seen.add(num)
+    return False
+
+
+//JAVA
+public boolean containsDuplicate(int[] theArr){
+    HashSet<Integer> seen = new HashSet<>();
+
+    for(int num : theArr){
+        if(seen.contains(num)) return true;
+        seen.add(num);
+    }
+    return false;
+}
+
+
+                HASHMAP
+//PYTHON
+def containsDuplicate(theArr: List[int]) -> bool:
+    seen = {}
+    for num in theArr:
+        if num in seen and seen[num] >= 1:
+            return True
+        seen[num] = seen.get(num, 0) + 1
+    return False
+
+
+//JAVA
+public boolean containsDuplicate(int[] theArr){
+    HashMap<Integer, Integer> seen = new HashMap<>();
+
+    for(int num : theArr){
+        if(seen.containsKey(num) && seen.get(num) >= 1) return true;
+        seen.put(num, seen.getOrDefault(num, 0) + 1);
+    }
+    return false;
+}
